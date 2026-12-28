@@ -1,0 +1,205 @@
+/* 球星与赛事 —— 只含 .st- 开头的类；颜色全部走设计变量，浅色深色通用 */
+
+.st-page { --st-c: var(--ink-2); }
+.st-s-hard { --st-c: var(--blue); }
+.st-s-clay { --st-c: var(--clay); }
+.st-s-grass { --st-c: var(--green); }
+.st-s-mixed { --st-c: var(--ink-2); }
+
+.st-kicker { font-size: 13px; font-weight: 700; color: var(--accent-text); margin: 0 0 6px; }
+.st-hero .h-display { font-size: clamp(34px, 6vw, 54px); margin: 0 0 12px; }
+.st-sub { color: var(--ink-2); font-size: 14.5px; line-height: 1.7; max-width: 46em; margin: -4px 0 16px; }
+.st-en { display: block; color: var(--ink-2); font-size: 13px; letter-spacing: .02em; overflow-wrap: anywhere; }
+.st-key { display: inline-flex; align-items: center; gap: 5px; margin-left: 10px; white-space: nowrap; }
+.st-key::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--st-c); }
+
+/* ── 赛季时间线 ── */
+.st-season { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.st-season li {
+  position: relative; min-width: 0; padding: 12px 14px 14px 18px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  animation: st-rise .5s both; animation-delay: calc(var(--st-i, 0) * 30ms);
+}
+.st-season li::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--st-c); }
+.st-season li:nth-child(2) { --st-i: 1; } .st-season li:nth-child(3) { --st-i: 2; } .st-season li:nth-child(4) { --st-i: 3; }
+.st-season li:nth-child(5) { --st-i: 4; } .st-season li:nth-child(6) { --st-i: 5; } .st-season li:nth-child(7) { --st-i: 6; }
+.st-season li:nth-child(8) { --st-i: 7; } .st-season li:nth-child(9) { --st-i: 8; } .st-season li:nth-child(10) { --st-i: 9; }
+.st-season li:nth-child(11) { --st-i: 10; }
+.st-season-m { display: flex; align-items: baseline; gap: 2px; color: var(--st-c); line-height: 1; }
+.st-season-m .num { font-size: 30px; font-weight: 600; }
+.st-season-m i { font-style: normal; font-size: 12px; font-weight: 700; }
+.st-season b { display: block; margin-top: 6px; font-size: 15.5px; line-height: 1.35; }
+.st-season p { margin: 3px 0 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.55; }
+.st-season-ev { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.st-season-ev a {
+  display: inline-flex; align-items: center; min-height: 30px; padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+  text-decoration: none; color: var(--accent-text); background: var(--accent-soft);
+}
+.st-season-ev a:hover { text-decoration: underline; }
+
+/* ── 纯 CSS 筛选 ── */
+.st-filter { position: relative; }
+.st-r { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.st-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.st-t {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 14px; border-radius: 999px; cursor: pointer;
+  font-size: 14px; font-weight: 700; color: var(--ink-2); background: var(--panel); border: 1px solid var(--line);
+  transition: background-color .15s, color .15s, border-color .15s; user-select: none;
+}
+.st-t .num { font-size: 13px; font-weight: 600; opacity: .7; }
+.st-t:hover { border-color: var(--ink-2); color: var(--ink); }
+.st-r-all:checked ~ .st-tabs .st-t-all,
+.st-r-legend:checked ~ .st-tabs .st-t-legend,
+.st-r-active:checked ~ .st-tabs .st-t-active,
+.st-r-china:checked ~ .st-tabs .st-t-china,
+.st-r-slam:checked ~ .st-tabs .st-t-slam,
+.st-r-tour:checked ~ .st-tabs .st-t-tour,
+.st-r-team:checked ~ .st-tabs .st-t-team { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.st-r-all:focus-visible ~ .st-tabs .st-t-all,
+.st-r-legend:focus-visible ~ .st-tabs .st-t-legend,
+.st-r-active:focus-visible ~ .st-tabs .st-t-active,
+.st-r-china:focus-visible ~ .st-tabs .st-t-china,
+.st-r-slam:focus-visible ~ .st-tabs .st-t-slam,
+.st-r-tour:focus-visible ~ .st-tabs .st-t-tour,
+.st-r-team:focus-visible ~ .st-tabs .st-t-team { outline: 2px solid var(--accent); outline-offset: 2px; }
+.st-r-legend:checked ~ .st-grid .st-card:not(.st-g-legend),
+.st-r-active:checked ~ .st-grid .st-card:not(.st-g-active),
+.st-r-china:checked ~ .st-grid .st-card:not(.st-g-china),
+.st-r-slam:checked ~ .st-evs .st-ev:not(.st-k-slam),
+.st-r-tour:checked ~ .st-evs .st-ev:not(.st-k-tour),
+.st-r-team:checked ~ .st-evs .st-ev:not(.st-k-team) { display: none; }
+
+/* ── 球星卡片 ── */
+.st-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.st-card {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: inherit;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  animation: st-rise .45s both;
+}
+.st-card:hover { border-color: var(--ink-2); transform: translateY(-2px); box-shadow: var(--shadow); }
+.st-card:hover .st-ava { transform: rotate(-14deg); }
+.st-card-body, .st-ev-body { display: grid; gap: 3px; min-width: 0; }
+.st-card b, .st-ev b { font-size: 17px; line-height: 1.35; }
+.st-tag { color: var(--ink-2); font-size: 14px; line-height: 1.55; margin-top: 4px; }
+.st-mini { font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin-top: 6px; }
+
+/* 头像：网球形圆牌 */
+.st-ava { width: 56px; height: 56px; flex: none; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.st-ava-lg { width: 84px; height: 84px; }
+.st-ava-ball { fill: var(--ball); stroke: color-mix(in srgb, var(--ball-ink) 30%, var(--ball)); stroke-width: 1.5; }
+.st-ava-seam { fill: none; stroke: var(--ball-ink); stroke-opacity: .28; stroke-width: 2.5; stroke-linecap: round; }
+.st-ava-ch { font-family: var(--font-display); font-size: 27px; fill: var(--ball-ink); }
+.st-ava-legend .st-ava-ball { fill: var(--panel-2); stroke: var(--line-strong, var(--ink-2)); }
+.st-ava-legend .st-ava-seam { stroke: var(--ink); stroke-opacity: .22; }
+.st-ava-legend .st-ava-ch { fill: var(--ink); }
+.st-ava-china .st-ava-ball { fill: var(--accent-soft); stroke: var(--accent); }
+.st-ava-china .st-ava-seam { stroke: var(--accent); stroke-opacity: .5; }
+.st-ava-china .st-ava-ch { fill: var(--accent-text); }
+
+/* ── 赛事卡片 ── */
+.st-evs { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.st-ev {
+  display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: stretch; overflow: hidden;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: inherit;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  animation: st-rise .45s both;
+}
+.st-ev:hover { border-color: var(--ink-2); transform: translateY(-2px); box-shadow: var(--shadow); }
+.st-ev-body { padding: 14px 16px 16px; }
+.st-ev-m {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 10px 4px;
+  color: var(--st-c); background: color-mix(in srgb, var(--st-c) 14%, var(--panel));
+  border-right: 3px solid var(--st-c); line-height: 1;
+}
+.st-ev-m .num { font-size: 32px; font-weight: 600; white-space: nowrap; }
+.st-ev-m i { font-style: normal; font-size: 12px; font-weight: 700; }
+.st-ev-m-lg { width: 84px; min-height: 84px; flex: none; border: 0; border-bottom: 4px solid var(--st-c); border-radius: 14px; }
+.st-ev-m-lg .num { font-size: 34px; }
+
+/* ── 详情页 ── */
+.st-head { display: flex; align-items: center; gap: 18px; margin: 6px 0 16px; }
+.st-head-t { min-width: 0; }
+.st-head .h-display { font-size: clamp(28px, 5.4vw, 44px); margin: 0 0 4px; overflow-wrap: anywhere; }
+.st-head .st-en { font-size: 15px; }
+.st-head .st-ava { animation: st-spin .7s cubic-bezier(.2, .9, .3, 1) both; }
+.st-detail .lede { max-width: none; }
+.st-facts dd .num { font-size: 1.1em; font-weight: 600; }
+.st-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; background: var(--st-c); }
+.st-sec { margin: 30px 0 0; }
+.st-sec h2 { font-size: 21px; font-weight: 800; margin: 0 0 10px; }
+.st-sec p { line-height: 1.85; margin: 0; }
+.st-list { margin: 0; padding-left: 1.25em; display: grid; gap: 8px; line-height: 1.8; }
+.st-list a, .st-hint a { color: var(--accent-text); text-underline-offset: 3px; }
+.st-ticks { list-style: none; padding: 0; gap: 0; border-top: 1px solid var(--line); }
+.st-ticks li { padding: 10px 0; border-bottom: 1px solid var(--line); line-height: 1.7; }
+.st-learn { padding: 18px 20px 20px; background: var(--accent-soft); border-radius: 14px; }
+.st-learn h2 { color: var(--accent-text); }
+.st-watch { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.st-watch li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.st-w-y { font-size: 26px; font-weight: 600; line-height: 1.1; color: var(--accent-text); }
+.st-w-b b { font-size: 16.5px; }
+.st-w-vs { margin-left: 8px; color: var(--ink-2); font-size: 14px; }
+.st-w-b p { margin-top: 4px; color: var(--ink-2); font-size: 14.5px; line-height: 1.7; }
+.st-hint { margin-top: 12px !important; font-size: 14px; color: var(--ink-2); }
+.st-src ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.st-src a {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 4px 12px; border-radius: 8px; font-size: 14px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink); text-decoration: none;
+}
+.st-src a::after { content: "↗"; margin-left: 6px; color: var(--ink-2); font-size: 12px; }
+.st-src a:hover { border-color: var(--ink-2); }
+.st-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 34px; }
+.st-pager a { display: grid; gap: 2px; min-width: 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); text-decoration: none; color: inherit; }
+.st-pager a:hover { border-color: var(--ink-2); }
+.st-pager span { font-size: 12.5px; color: var(--ink-2); font-weight: 700; }
+.st-pager b { overflow-wrap: anywhere; line-height: 1.4; }
+.st-next { text-align: right; }
+
+.st-note { margin: 36px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 13px; line-height: 1.7; }
+
+@keyframes st-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes st-spin { from { opacity: 0; transform: rotate(-90deg) scale(.7); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 560px) {
+  .st-season { grid-template-columns: 1fr 1fr; }
+  .st-grid, .st-evs { grid-template-columns: minmax(0, 1fr); }
+  .st-ev { grid-template-columns: 64px minmax(0, 1fr); }
+  .st-ev-m .num { font-size: 26px; }
+  .st-head { gap: 14px; }
+  .st-ava-lg, .st-ev-m-lg { width: 64px; height: 64px; min-height: 64px; }
+  .st-ev-m-lg .num { font-size: 24px; }
+  .st-learn { padding: 16px; }
+  .st-key { margin-left: 8px; }
+}
+@media (pointer: coarse) { .st-t { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) {
+  .st-season li, .st-card, .st-ev, .st-head .st-ava { animation: none; }
+  .st-card, .st-ev, .st-ava { transition: none; }
+  .st-card:hover, .st-ev:hover { transform: none; }
+  .st-card:hover .st-ava { transform: none; }
+}
+
+.st-ph { width: 64px; height: 64px; flex: none; border-radius: 50%; object-fit: cover; background: var(--panel-2); box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--ball), 0 6px 14px -6px rgba(0, 0, 0, .4); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.st-card:hover .st-ph { transform: scale(1.08); }
+.st-ph-lg { width: 132px; height: 132px; border-radius: 28px; box-shadow: 0 0 0 3px var(--panel), 0 0 0 6px var(--ball), 0 18px 34px -14px rgba(0, 0, 0, .5); }
+.st-credit { font-size: 12px; color: var(--ink-2); margin: 6px 0 0; }
+.st-credit a { color: inherit; }
+@media (max-width: 620px) { .st-ph-lg { width: 96px; height: 96px; border-radius: 22px; } }
+
+/* World rankings */
+.st-ranks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.st-rank { padding: 20px 22px 10px; border-radius: 22px; background: var(--panel); }
+.st-rank h3 { margin: 0 0 6px; font-size: 15px; font-family: var(--font-label); letter-spacing: .1em; color: var(--ink-2); }
+.st-rank ol { list-style: none; margin: 0; padding: 0; }
+.st-rank li { display: flex; align-items: center; gap: 14px; padding: 9px 0; border-top: 1px solid var(--line); }
+.st-rank li:first-child { border-top: 0; }
+.st-rank li > i { flex: none; width: 30px; font: italic 900 22px/1 var(--font-num, inherit); text-align: center; color: var(--ink-2); }
+.st-rank li.top > i { color: var(--ink); font-size: 28px; }
+.st-rank li a, .st-rank li > div { flex: 1; min-width: 0; display: grid; text-decoration: none; color: inherit; }
+.st-rank li a b { text-decoration: underline; text-decoration-color: var(--ball); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.st-rank li span { font-size: 12.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-rank li em { font: 700 15px var(--font-label); font-style: normal; color: var(--ink-2); }
+.st-rank-date { font-size: 13px; color: var(--ink-2); }
+.st-rank-note { margin-top: 10px; }
+@media (max-width: 860px) { .st-ranks { grid-template-columns: 1fr; } .st-rank { background: #fff; border: 1px solid var(--line); border-radius: 16px; } }

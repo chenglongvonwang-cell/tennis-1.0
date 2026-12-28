@@ -1,0 +1,7 @@
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), http = require('http')
+const ROOT = '/home/user/tennis/site'
+const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]); fs.readFile(path.join(ROOT, u === '/' ? 'index.html' : u), (e, d) => { if (e) { r.writeHead(404); return r.end() } r.writeHead(200, { 'content-type': ({ '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' })[path.extname(u)] || 'text/plain' }); r.end(d) }) })
+;(async () => { await new Promise(ok => srv.listen(0, ok)); const b = await chromium.launch(), p = await b.newPage({ viewport: { width: +(process.argv[3] || 390), height: 844 } })
+  await p.goto(`http://localhost:${srv.address().port}/index.html${process.argv[2]}`); await p.waitForTimeout(800)
+  console.log(await p.evaluate(() => { const seen = new Set(); const walk = (el, d) => { if (d > 9) return ''; const k = el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.className && el.className.baseVal === undefined ? '.' + [...el.classList].join('.') : ''); const kids = [...el.children].filter(c => !['SCRIPT', 'STYLE', 'svg', 'path'].includes(c.tagName)); const sig = k + '>' + kids.length; let out = ''; if (!seen.has(k) || kids.length) { out = ' '.repeat(d) + k + '\n' } seen.add(k); const ks = new Set(); for (const c of kids) { const ck = c.tagName + c.className; if (ks.has(ck)) continue; ks.add(ck); out += walk(c, d + 1) } return out }; return walk(document.body, 0) }))
+  await b.close(); srv.close() })()
