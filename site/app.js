@@ -45,7 +45,7 @@
 
   // ───────── State ─────────
   const KEY = 'dixian.v1'
-  const state = { v: 1, hand: 'right', surface: 'hard', theme: 'auto', done: {}, checks: {}, cando: {}, marks: [], quiz: {}, last: null, tools: {} }
+  const state = { v: 1, hand: 'right', surface: 'hard', theme: 'auto', fs: 'm', done: {}, checks: {}, cando: {}, marks: [], quiz: {}, last: null, tools: {} }
   function loadLocal() {
     try { const raw = localStorage.getItem(KEY); if (raw) Object.assign(state, JSON.parse(raw)) } catch (e) { /* storage may be unavailable */ }
   }
@@ -362,6 +362,7 @@
         <button class="btn ${state.done[a.id] ? '' : 'primary'}" type="button" data-act="done" data-id="${a.id}">${icon('check')}${state.done[a.id] ? '已学，点此取消' : course ? '学完了，标记这一节' : '读完了'}</button>
         <button class="btn" type="button" data-act="mark" data-id="${a.id}" aria-pressed="${marked}">${icon('mark')}${marked ? '已收藏' : '收藏'}</button>
       </div>
+      ${state.done[a.id] && course ? (next ? `<a class="next-up" href="#a-${next.id}"><small>下一节 · ${next.minutes} 分钟</small><strong>${esc(next.title)}</strong><span class="go">接着学 ${icon('right')}</span></a>` : `<a class="next-up" href="#lv-${a.level}"><small>这一级的课都看完了</small><strong>去做第 ${a.level} 级过关自测</strong><span class="go">打开自测 ${icon('right')}</span></a>`) : ''}
       <details class="sources"><summary>本文参考的 ${a.sources.length} 个来源</summary><ol>${a.sources.map(s => `<li>${srcLink(s)} <span class="chip">${esc(s.kind)}</span></li>`).join('')}</ol></details>
       <nav class="pager">${prev ? `<a href="#a-${prev.id}"><small>上一篇</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a class="next" href="#a-${next.id}"><small>下一篇</small><b>${esc(next.title)}</b></a>` : ''}</nav>
     </article>`
@@ -468,6 +469,7 @@
       <div class="rows" style="margin-top:0">${marks.map(articleRow).join('') || '<div class="empty">还没有收藏。读文章时点「收藏」，它会出现在这里。</div>'}</div>
       <div class="section-title"><h2>显示</h2></div>
       <div class="panel"><div class="filters" style="margin:0"><span class="label">外观</span><div class="chips">${[['light', '白天'], ['dark', '夜场']].map(([v, n]) => `<button class="chip" type="button" data-act="theme" data-v="${v}" aria-pressed="${(state.theme === 'dark' ? 'dark' : 'light') === v}">${n}</button>`).join('')}</div></div>
+        <div class="filters"><span class="label">文章字号</span><div class="chips">${[['m', '标准'], ['l', '大'], ['xl', '特大']].map(([v, n]) => `<button class="chip" type="button" data-act="fs" data-v="${v}" aria-pressed="${(state.fs || 'm') === v}">${n}</button>`).join('')}</div></div>
         <div class="filters"><span class="label">球场</span><div class="chips">${Object.entries(SURFACES).map(([k, s]) => `<button class="chip" type="button" data-act="surface" data-v="${k}" aria-pressed="${state.surface === k}">${s[0]}</button>`).join('')}</div></div></div>
       <div class="section-title"><h2>关于这些内容</h2></div>
       <div class="panel" style="display:grid;gap:10px"><p>全部内容由多路调研汇总而成：同行评议的运动医学与生物力学论文，国际网联和各国网协的教学资料与规则，网球杂志与装备评测，十几本中文网球教材，海外论坛，以及小红书等中文社区的球友经验。目前共引用 <strong class="num">${srcN}</strong> 个来源，每篇文章末尾都能展开查看。</p>
@@ -713,6 +715,7 @@
 
   function applyTheme() {
     const el = document.documentElement
+    el.setAttribute('data-fs', state.fs || 'm')
     el.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light') // white is the default; the night court is a choice
     el.dataset.surface = state.surface
   }
@@ -733,6 +736,7 @@
     if (act === 'done') { const id = el.dataset.id; if (state.done[id]) delete state.done[id]; else state.done[id] = 1; save(); render(true) }
     else if (act === 'mark') { const id = el.dataset.id; const i = state.marks.indexOf(id); if (i >= 0) state.marks.splice(i, 1); else state.marks.push(id); save(); render(true) }
     else if (act === 'theme') { state.theme = el.dataset.v; save(); applyTheme(); render(true) }
+    else if (act === 'fs') { state.fs = el.dataset.v; save(); applyTheme(); render(true) }
     else if (act === 'qa-topic') { ui.qaTopic = el.dataset.v; render(true) }
     else if (act === 'gloss-cat') { ui.glossCat = el.dataset.v; render(true) }
     else if (act === 'brand-cat') { ui.brandCat = el.dataset.v; render(true) }
@@ -782,6 +786,35 @@
     }
   })
   document.addEventListener('submit', e => e.preventDefault())
+  // Tap a book picture to see it large; tap again, or press Esc, to close.
+  const zoom = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'zoom', hidden: true }))
+  zoom.setAttribute('role', 'dialog'); zoom.setAttribute('aria-label', '放大的配图')
+  const closeZoom = () => { if (!zoom.hidden) { zoom.hidden = true; zoom.innerHTML = ''; document.documentElement.classList.remove('zooming') } }
+  zoom.addEventListener('click', closeZoom)
+  document.addEventListener('click', e => {
+    const im = e.target.closest && e.target.closest('figure.shot img')
+    if (!im) return
+    zoom.innerHTML = `<img src="${esc(im.getAttribute('src'))}" alt="${esc(im.alt)}"><button type="button" aria-label="关闭">×</button>`
+    zoom.hidden = false; document.documentElement.classList.add('zooming'); zoom.querySelector('button').focus()
+  })
+  // Back to top, once the page has scrolled well past the first screen.
+  const toTop = document.body.appendChild(Object.assign(document.createElement('button'), { className: 'to-top', type: 'button', hidden: true, innerHTML: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>' }))
+  toTop.setAttribute('aria-label', '回到顶部')
+  toTop.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); view.focus({ preventScroll: true }) })
+  window.addEventListener('scroll', () => { toTop.hidden = window.scrollY < window.innerHeight * 1.5 }, { passive: true })
+  // Keys: "/" jumps to search, left and right arrows turn the page, Esc closes.
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeZoom(); if (document.activeElement && document.activeElement.id === 'q') document.activeElement.blur(); return }
+    if (e.ctrlKey || e.metaKey || e.altKey) return
+    const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))
+    if (typing) return
+    if (e.key === '/') { const q = document.getElementById('q'); if (q) { e.preventDefault(); q.focus() } return }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      if (t && t.closest && t.closest('[data-mo-host], .mo-stage, [role="slider"], [role="tablist"], video')) return
+      const a = view.querySelector(e.key === 'ArrowRight' ? '.read > .pager a.next' : '.read > .pager a:not(.next)')
+      if (a) { navByLink = true; location.hash = a.getAttribute('href') }
+    }
+  })
   window.addEventListener('hashchange', () => {
     render(false)
     if (parseRoute().name !== 'search') view.focus({ preventScroll: true }) // leave the search box alone while typing
