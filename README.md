@@ -1,5 +1,7 @@
 <div align="center">
 
+**中文** · [English](README.en.md) · [Deutsch](README.de.md)
+
 # 底线 · 从零学网球
 
 **从第一次拿拍，到打赢一场业余比赛。**
@@ -134,3 +136,7 @@ site/
 ## 参与
 
 欢迎提 Issue 和 PR：纠正错误、补充练习、改进 3D 动作都很有帮助。涉及伤病的修改，请附上可靠来源。
+
+## 语言
+
+界面和全部内容有中文、英文、德文三种，右上角切换，也可以在网址后加 `?lang=en` 或 `?lang=de`。英文和德文由 AI 从中文翻译，没有经过母语教练逐行审校；发现译得不对的地方欢迎提 issue。译文词典在 `i18n/dict.json`，改完运行 `node scripts/i18n-build.js site` 重新生成 `site/i18n/`（需要 `npm i acorn acorn-walk`）。

@@ -239,7 +239,7 @@
     const know = [...DB.articles.values()].filter(a => !isCourse(a)).length
     const starts = articlesIn('start').slice(0, 4), qas = DB.community.filter(q => q.heat === '高').slice(0, 3)
     return `<div class="wrap">
-      <section class="hero-top"><div><h1 class="h-display">十级课程</h1><p class="lede">从颠球开始，打到能赢一场比赛。每一级都有要学的动作、练习和过关标准。点球场上的球，从你现在的水平开始。</p></div></section>
+      <h1 class="sr">十级课程</h1>
       <div class="court-hero" id="court-hero"><div class="surface" role="group" aria-label="换场地">${Object.entries(SURFACES).map(([k, s]) => `<button type="button" data-act="surface" data-v="${k}" aria-pressed="${state.surface === k}">${s[0]}</button>`).join('')}</div><p class="surface-note">${SURFACES[state.surface][1]}</p></div>
       <div class="board-row">
         ${nx ? `<a class="resume" href="#a-${nx.a.id}"><small>${doneN ? '继续学习' : '从这里开始'} · L${nx.l.n} ${esc(nx.l.name)}</small><strong>${esc(nx.a.title)}</strong><span class="go">打开这一节 ${icon('right')}</span></a>` : '<div class="resume"><strong>课程都学完了</strong><small>去球场上把过关标准勾完。</small></div>'}
