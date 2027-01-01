@@ -4,5 +4,6 @@
   "name": "tennis",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./site" },
+  "workers_dev": true,
   "routes": [{ "pattern": "tennis.chenglongwang.com", "custom_domain": true }]
 }
