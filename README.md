@@ -1,8 +1,31 @@
+<div align="center">
+
 # 底线 · 从零学网球
 
-一个开源的中文网球自学网页应用：从第一次拿拍，到能打一场业余比赛。纯静态网页，不需要安装、不需要账号，手机和电脑都能用。
+**从第一次拿拍，到打赢一场业余比赛。**
 
-![宣传片封面](docs/cover.jpg)
+十级课程 · 56 个可旋转的 3D 动作 · 约 200 篇知识库 · 球场上用的小工具<br>
+打开就能用：不用安装，不用注册，没有广告。
+
+### [▶ 在线体验 chenglongwang.com/tennis](https://chenglongwang.com/tennis/)
+
+![MIT](https://img.shields.io/badge/代码-MIT-2B6CB0) ![CC BY-SA 4.0](https://img.shields.io/badge/内容-CC_BY--SA_4.0-2B6CB0) ![无构建](https://img.shields.io/badge/构建-不需要-DFF23A) ![手机和电脑](https://img.shields.io/badge/适配-手机_+_电脑-DFF23A)
+
+[![电脑版首页](docs/hero.jpg)](https://chenglongwang.com/tennis/)
+
+</div>
+
+## 手机上
+
+手机打开直接进课程，导航在拇指够得到的底部。可以“添加到主屏幕”，像应用一样全屏打开。
+
+![手机版：课程、文章、3D 动作、记分牌](docs/phones.jpg)
+
+## 电脑上
+
+同一套代码，屏幕宽了自动换成顶部导航和多栏排版。
+
+![电脑版：课程、3D 动作、球星与赛事](docs/desktop.jpg)
 
 宣传片：[docs/promo.mp4](docs/promo.mp4)
 
