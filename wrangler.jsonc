@@ -1,9 +1,10 @@
-// Cloudflare Workers: serves the static site in site/ as it is. No build step, no server code.
+// Cloudflare Workers: serves the static site in site/ under chenglongwang.com/tennis/. No server code.
 // Deploy with: npx wrangler deploy
 {
   "name": "tennis",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./site" },
+  "build": { "command": "node scripts/stage.js" },
+  "assets": { "directory": "./.deploy" },
   "workers_dev": true,
-  "routes": [{ "pattern": "tennis.chenglongwang.com", "custom_domain": true }]
+  "routes": [{ "pattern": "chenglongwang.com/tennis*", "zone_name": "chenglongwang.com" }]
 }
