@@ -1,6 +1,8 @@
 // Cloudflare Workers: serves the static site in site/ as it is. No build step, no server code.
+// Deploy with: npx wrangler deploy
 {
   "name": "tennis",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./site" }
+  "assets": { "directory": "./site" },
+  "routes": [{ "pattern": "tennis.chenglongwang.com", "custom_domain": true }]
 }
