@@ -31,13 +31,56 @@
 
 ## 里面有什么
 
-- **十级课程，83 节课**：每一级有要学的动作、练习和过关标准，学习进度存在浏览器本地。
-- **56 个 3D 动作示范**：可以转视角、慢放、切换左右手，并对比常见错误。
-- **热身与放松跟练**：上场前 10 分钟、只有 5 分钟、打完放松 8 分钟三套，带倒计时。
-- **知识库约 200 篇**：球拍与球线、规则与礼仪、战术、体能、伤病预防、业余比赛。
-- **球星与赛事**：28 位球员和 15 项赛事，每位球员都写了业余球友能学什么。
-- **小工具**：记分牌、选拍助手、练习计划、动作诊断等。
-- 浅色和深色两套主题，支持减少动态效果的系统设置。
+### 3D 动作，转着看、慢放着看
+
+56 个动作示范，可以拖动换视角、慢放、逐步看、切换左右手，多数还能对比常见错误。
+
+<p align="center"><img src="docs/shots/motion.gif" alt="开放式正手的 3D 动作示范" width="560"></p>
+
+### 课程
+
+<table>
+<tr>
+<td width="50%"><img src="docs/shots/course.jpg" alt="十级课程"><br><b>十级课程</b><br>从颠球到能赢一场比赛，一张球场图上点哪一级学哪一级。</td>
+<td width="50%"><img src="docs/shots/level.jpg" alt="每一级都有过关自测"><br><b>每一级都有过关自测</b><br>要学的动作、练习，和一张可以勾选的过关清单。</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/shots/lesson.jpg" alt="83 节课"><br><b>83 节课</b><br>每节开头是要点速记，文中直接嵌 3D 动作，文末列出来源。</td>
+<td width="50%"><img src="docs/shots/motions.jpg" alt="动作库"><br><b>动作库</b><br>热身、正反手、发球、截击、步法，一页翻完。</td>
+</tr>
+</table>
+
+### 带去球场的小工具
+
+<table>
+<tr>
+<td width="50%"><img src="docs/shots/warmup.jpg" alt="热身跟练"><br><b>热身跟练</b><br>上场前 10 分钟、只有 5 分钟、打完放松 8 分钟，带倒计时。</td>
+<td width="50%"><img src="docs/shots/score.jpg" alt="记分牌"><br><b>记分牌</b><br>点谁得分，自动算局、盘、抢七，提醒换边和怎么喊分。</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/shots/diagnose.jpg" alt="球为什么老这样"><br><b>球为什么老这样</b><br>下网、出界、打框……按症状查原因、改法和对应练习。</td>
+<td width="50%"><img src="docs/shots/plan.jpg" alt="今天练什么"><br><b>今天练什么</b><br>说有多少时间、有没有人陪，排好从热身到收尾的一节课。</td>
+</tr>
+</table>
+
+### 知识库、球星与球友问答
+
+<table>
+<tr>
+<td width="50%"><img src="docs/shots/guide.jpg" alt="击球以外的一切"><br><b>击球以外的一切</b><br>约 200 篇：球拍与球线、规则礼仪、战术、体能、伤病预防、业余比赛。</td>
+<td width="50%"><img src="docs/shots/stars.jpg" alt="球星与赛事"><br><b>球星与赛事</b><br>28 位球员、15 项赛事，外加一份世界排名快照。</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/shots/star.jpg" alt="每位球员：你能学什么"><br><b>每位球员：你能学什么</b><br>不只是生平，重点写业余球友能从他们身上学到的东西。</td>
+<td width="50%"><img src="docs/shots/cards.jpg" alt="一年赛季怎么看"><br><b>一年赛季怎么看</b><br>四大满贯和各级别赛事按月份排在一张年历上。</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/shots/community.jpg" alt="球友问得最多的事"><br><b>球友问得最多的事</b><br>108 个真实问题，先说球友的主流看法，再补一句专业视角。</td>
+<td width="50%"><img src="docs/shots/tools.jpg" alt="还有更多"><br><b>还有更多</b><br>选拍助手、磅数和换线、弧线实验室、打球日记、花费估算……</td>
+</tr>
+</table>
+
+学习进度存在浏览器本地；浅色和深色两套主题；支持“减少动态效果”的系统设置。
 
 ## 怎么运行
 
