@@ -819,6 +819,8 @@
     render(false)
     if (parseRoute().name !== 'search') view.focus({ preventScroll: true }) // leave the search box alone while typing
   })
+  // The phone layout has no home page, so redraw when the width crosses that line (a phone turned on its side and back).
+  matchMedia('(max-width: 860px)').addEventListener('change', () => render(false))
   // Another tab saved: take its state, otherwise the next save here would overwrite it.
   window.addEventListener('storage', e => {
     if (e.key !== KEY || !e.newValue) return
