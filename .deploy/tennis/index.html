@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>底线 从零学网球</title>
+  <meta name="description" content="从第一次拿拍到能打一场业余比赛：十级课程、3D 动作示范、热身跟练、记分牌和知识库。">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="底线">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="claude:search" content="底线是一个中文网球学习应用，从第一次拿拍到能打业余比赛，共十级课程。可以按等级学正手、反手、发球、截击、步法和战术，勾选过关标准，看能转动视角、慢放、对比常见错误的 3D 动作示范，跟着倒计时做上场前热身和打完后的放松拉伸，还有球拍与球线选购、伤病预防、规则礼仪、国内订场与花费、球星与赛事介绍，以及记分牌、选拍助手、练习计划和动作诊断等工具。界面是一片透视的网球场，等级是十个被频闪灯定格的球。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Saira+Condensed:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=WDXL+Lubrifont+SC&display=swap" rel="stylesheet">
+  <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("tn-intro")&&!location.search.includes("nointro")){document.documentElement.classList.add("intro");sessionStorage.setItem("tn-intro","1")}}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="stars.css">
+  <link rel="stylesheet" href="polish.css">
+</head>
+<body>
+  <div id="intro" aria-hidden="true"><i class="in-ball"></i><i class="in-line"></i><div class="in-word"><b>底线</b><span>从零学网球</span></div><small>点一下跳过</small></div>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="#home" aria-label="底线 首页">
+        <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="var(--court)"/><path d="M4 25.500h26" stroke="#fff" stroke-width="2.600"/><path d="M17 25.500v-3" stroke="#fff" stroke-width="2"/><circle cx="21" cy="13.500" r="7" fill="#DDF13C"/><path d="M15.700 9c3 2.200 3 7 0 9M26.300 9c-3 2.200-3 7 0 9" fill="none" stroke="#fff" stroke-width="1.400"/></svg>
+        <span><span class="brand-name">底线</span><span class="brand-sub">从零学网球</span></span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.500 12 5l8 6.500V19a1 1 0 0 1-1 1h-4.500v-5.500h-5V20H5a1 1 0 0 1-1-1Z"/></svg>首页</a>
+        <a href="#course" data-tab="course"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M5.500 6.500c4 3 4 8 0 11M18.500 6.500c-4 3-4 8 0 11"/></svg>课程</a>
+        <a href="#motions" data-tab="motions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500 19.500 7.700v8.600L12 20.500l-7.500-4.200V7.700Z"/><path d="M4.500 7.700 12 12l7.500-4.300M12 12v8.500"/></svg>3D 动作</a>
+        <a href="#guide" data-tab="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.500C6.500 4.500 9.500 4.600 12 6c2.500-1.400 5.500-1.500 8-.5v13c-2.500-1-5.500-.9-8 .5-2.500-1.400-5.500-1.500-8-.5Z"/><path d="M12 6v13"/></svg>知识库</a>
+        <a href="#stars" data-tab="stars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.200 2.700 1-5.800-4.200-4.100 5.800-.800Z"/></svg>球星与赛事</a>
+        <a href="#tools" data-tab="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>工具</a>
+        <a href="#community" data-tab="community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4.500 3.500V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>球友说</a>
+        <a href="#me" data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.500" r="3.500"/><path d="M5 20c.7-3.600 3.400-5.500 7-5.500s6.300 1.900 7 5.500"/></svg>我的</a>
+      </nav>
+      <div class="rail-foot">
+        <p class="rail-note">学习参考，不能代替教练的现场指导和医生的诊断。</p>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="底线 首页">
+          <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="var(--court)"/><path d="M4 25.500h26" stroke="#fff" stroke-width="2.600"/><path d="M17 25.500v-3" stroke="#fff" stroke-width="2"/><circle cx="21" cy="13.500" r="7" fill="#DDF13C"/><path d="M15.700 9c3 2.200 3 7 0 9M26.300 9c-3 2.200-3 7 0 9" fill="none" stroke="#fff" stroke-width="1.400"/></svg>
+          <span class="brand-name">底线</span>
+        </a>
+        <form class="search" role="search">
+          <label class="sr" for="q">搜索课程、文章和术语</label>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m15.500 15.500 4.500 4.500"/></svg>
+          <input id="q" type="search" placeholder="搜索：抛球、网球肘、磅数…" autocomplete="off">
+        </form>
+        <div class="seg" role="group" aria-label="用哪只手打球">
+          <button type="button" data-hand="right" aria-pressed="true">右手</button>
+          <button type="button" data-hand="left" aria-pressed="false">左手</button>
+        </div>
+      </header>
+      <main id="view" tabindex="-1"></main>
+      <footer class="foot">学习参考，不能代替教练的现场指导和医生的诊断。</footer>
+    </div>
+  </div>
+
+  <nav class="tabbar" aria-label="主导航">
+    
+        <a href="#course" data-tab="course"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M5.500 6.500c4 3 4 8 0 11M18.500 6.500c-4 3-4 8 0 11"/></svg>课程</a>
+    <a href="#motions" data-tab="motions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500 19.500 7.700v8.600L12 20.500l-7.500-4.200V7.700Z"/><path d="M4.500 7.700 12 12l7.500-4.300M12 12v8.500"/></svg>3D 动作</a>
+    <a href="#guide" data-tab="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.500C6.500 4.500 9.500 4.600 12 6c2.500-1.400 5.500-1.500 8-.5v13c-2.500-1-5.500-.9-8 .5-2.500-1.400-5.500-1.500-8-.5Z"/><path d="M12 6v13"/></svg>知识库</a>
+    <a href="#tools" data-tab="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>工具</a>
+    <a href="#community" data-tab="community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4.500 3.500V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>球友说</a>
+    <a href="#me" data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.500" r="3.500"/><path d="M5 20c.7-3.600 3.400-5.500 7-5.500s6.300 1.900 7 5.500"/></svg>我的</a>
+  </nav>
+
+  <!-- data:start -->
+  <script src="data/brands-racket.js"></script>
+  <script src="data/brands-string.js"></script>
+  <script src="data/brands-wear.js"></script>
+  <script src="data/community-a.js"></script>
+  <script src="data/community-b.js"></script>
+  <script src="data/community-c.js"></script>
+  <script src="data/course-l0.js"></script>
+  <script src="data/course-l1.js"></script>
+  <script src="data/course-l2.js"></script>
+  <script src="data/course-l3.js"></script>
+  <script src="data/course-l4.js"></script>
+  <script src="data/course-l5.js"></script>
+  <script src="data/course-l6.js"></script>
+  <script src="data/course-l7.js"></script>
+  <script src="data/course-l8.js"></script>
+  <script src="data/course-l9.js"></script>
+  <script src="data/diagnoses.js"></script>
+  <script src="data/glossary.js"></script>
+  <script src="data/guide-compete.js"></script>
+  <script src="data/guide-courts.js"></script>
+  <script src="data/guide-culture.js"></script>
+  <script src="data/guide-fitness.js"></script>
+  <script src="data/guide-injury.js"></script>
+  <script src="data/guide-learn.js"></script>
+  <script src="data/guide-library.js"></script>
+  <script src="data/guide-money.js"></script>
+  <script src="data/guide-people.js"></script>
+  <script src="data/guide-practice.js"></script>
+  <script src="data/guide-racket.js"></script>
+  <script src="data/guide-rules.js"></script>
+  <script src="data/guide-safety.js"></script>
+  <script src="data/guide-start.js"></script>
+  <script src="data/guide-strings.js"></script>
+  <script src="data/guide-tactics.js"></script>
+  <script src="data/guide-wear.js"></script>
+  <script src="data/x-drills-b04.js"></script>
+  <script src="data/x-fitness-b10.js"></script>
+  <script src="data/x-rules.js"></script>
+  <script src="data/x-strength-b02.js"></script>
+  <script src="data/x-tactics-b03.js"></script>
+  <script src="data/x-tech-b01.js"></script>
+  <script src="data/x-tech-b11.js"></script>
+  <script src="data/x-theory-b09.js"></script>
+  <script src="data/x-univ-b07.js"></script>
+  <script src="data/x-warmup.js"></script>
+  <script src="data/x-zz-editor.js"></script>
+  <!-- data:end -->
+  <!-- figs:start -->
+  <script src="figures.js"></script>
+  <script src="figs/aid.js"></script>
+  <script src="figs/body.js"></script>
+  <script src="figs/court.js"></script>
+  <script src="figs/gear.js"></script>
+  <script src="figs/grip.js"></script>
+  <script src="figs/hurt.js"></script>
+  <script src="figs/play.js"></script>
+  <!-- figs:end -->
+  <script src="tools.js"></script>
+  <script src="warmup-tool.js"></script>
+  <!-- motions:start -->
+  <script src="motion-rig.js"></script>
+  <script src="motions/basics.js"></script>
+  <script src="motions/body.js"></script>
+  <script src="motions/core.js"></script>
+  <script src="motions/ground.js"></script>
+  <script src="motions/models.js"></script>
+  <script src="motions/net.js"></script>
+  <script src="motions/serve.js"></script>
+  <script src="motions/warmup.js"></script>
+  <script src="motion-posters.js"></script>
+  <script src="motion-view.js"></script>
+  <!-- motions:end -->
+  <script src="maps/world.js"></script>
+  <script src="map-view.js"></script>
+  <script src="rankings.js"></script>
+  <script src="star-photos.js"></script>
+  <script src="stars.js"></script>
+  <script src="media.js"></script>
+  <script src="app.js"></script>
+  <script src="fx.js"></script>
+</body>
+</html>
