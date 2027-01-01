@@ -562,3 +562,10 @@ figure.shot img { cursor: zoom-in; }
   .topbar .search:focus-within input, .topbar .search:has(input:not(:placeholder-shown)) input { padding-right: 14px; cursor: text; }
   .topbar .search:focus-within input::placeholder { color: var(--ink-2); }
 }
+
+/* v11: on phones the floating tab bar covered the footer, so the page seemed to stop short. */
+@media (max-width: 860px) {
+  #view { padding-bottom: 28px; }
+  .foot { padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)); }
+  .on-home, .on-home body { overflow: visible; }
+}

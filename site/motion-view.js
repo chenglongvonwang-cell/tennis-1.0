@@ -3,7 +3,7 @@
   'use strict'
   const R = window.TN_RIG
   const { v: V, clamp, lerp, rad } = R
-  const CDNS = ['https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js', 'https://unpkg.com/three@0.149.0/build/three.min.js']
+  const CDNS = ['vendor/three.min.js', 'https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js', 'https://unpkg.com/three@0.149.0/build/three.min.js']
   let threeP = null
   function loadThree() {
     if (window.THREE) return Promise.resolve(window.THREE)

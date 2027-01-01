@@ -27,7 +27,7 @@ cd site && python3 -m http.server 8000   # 然后打开 http://localhost:8000
 # 方式二：部署到任何静态托管（GitHub Pages、Cloudflare Pages、Netlify…），发布目录选 site/
 ```
 
-3D 动作需要联网加载 three.js（0.149.0，来自 jsDelivr / unpkg）。
+3D 动作用的 three.js（0.149.0，MIT 许可）已经放在 `site/vendor/` 里，不依赖外部地址；只有本站这份加载失败时才会退回 jsDelivr / unpkg。
 
 ## 目录
 
