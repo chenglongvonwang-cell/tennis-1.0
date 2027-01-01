@@ -586,3 +586,37 @@ figure.shot img { cursor: zoom-in; }
   .foot { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   .to-top { bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* v13: language picker; Latin text needs a little more room than Chinese. */
+.topbar .lang select { appearance: none; -webkit-appearance: none; font: inherit; font-weight: 700; font-size: 13px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; height: 44px; padding: 0 10px; cursor: pointer; text-align: center; text-align-last: center; }
+.topbar .lang select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.on-home .topbar .lang select { background: rgba(255,255,255,.92); }
+@media (max-width: 860px) { .topbar { gap: 8px; } .topbar .lang select { padding: 0 6px; } }
+@media (max-width: 380px) { .topbar .seg button { padding-left: 9px; padding-right: 9px; } .topbar .brand-name { display: none; } }
+:root:not([data-lang="zh"]) .tabbar a { font-size: 10px; letter-spacing: -.01em; }
+:root:not([data-lang="zh"]) :is(h1, h2, h3, .lv-name, .card h3) { overflow-wrap: anywhere; hyphens: auto; }
+:root:not([data-lang="zh"]) .section-title h2 { white-space: normal; }
+
+/* v14: one app. The course opens straight on the court, every page shares one title scale and one tile surface. */
+@media (min-width: 861px) {
+  .wrap > .sr + .court-hero { margin-top: -30px; }
+  .st-hero .h-display { font-size: 46px; }
+  .st-head .h-display { font-size: 42px; }
+  .scoreboard { background: var(--panel); color: var(--ink); }
+  .scoreboard > div { border-color: var(--line); }
+  .scoreboard b { color: var(--ink); }
+  .scoreboard b small, .scoreboard span { color: var(--ink-2); }
+}
+@media (max-width: 860px) {
+  .st-hero .h-display { font-size: 30px; }
+  .st-head .h-display { font-size: 28px; }
+  .wrap > .sr + .court-hero { margin-top: -22px; }
+}
+@media (max-width: 860px) {
+  :root:not([data-lang="zh"]) .topbar .brand-name { display: none; }
+  :root:not([data-lang="zh"]) .tabbar a { overflow: hidden; text-overflow: ellipsis; }
+}
+:root:not([data-lang="zh"]) .pager a { min-width: 0; }
+:root:not([data-lang="zh"]) .pager a > * { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+@media (min-width: 861px) and (max-width: 1400px) { :root:not([data-lang="zh"]) .nav a svg { display: none; } :root:not([data-lang="zh"]) .nav a { padding-left: 11px; padding-right: 11px; } }
+@media (min-width: 861px) and (max-width: 1100px) { :root:not([data-lang="zh"]) .topbar .brand-name { display: none; } }
